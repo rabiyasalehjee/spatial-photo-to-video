@@ -33,16 +33,15 @@ A local Gradio web UI that turns any photo into a 3D spatial MP4 — two modes:
 ### 1. Clone this repo
 
 ```bash
-git clone https://github.com/rabiyasalehjee/spatial-video-tools.git
-cd spatial-video-tools
+git clone https://github.com/rabiyasalehjee/spatial-photo-to-video.git
+cd spatial-photo-to-video
 ```
 
-### 2. Create the Python virtual environment and install DepthFlow
+### 2. Create the Python virtual environment and install dependencies
 
 ```bash
 uv venv .venv --python 3.13
-source .venv/bin/activate
-uv pip install depthflow==0.10.0
+uv pip install -e .
 ```
 
 > The first time you run a DepthFlow generation it will download the DepthAnything V2 AI model (~400 MB). Subsequent runs use the cached model.
@@ -127,17 +126,25 @@ Requires Xcode Command Line Tools (`xcode-select --install`).
 ## Project Structure
 
 ```
-spatial-video-tools/
+spatial-photo-to-video/
 ├── webui.py                  # Gradio web UI (custom — wraps both tools)
 ├── start_webui.sh            # Launch script (clears proxy vars)
 ├── spatial-tool              # Pre-built Apple Silicon binary
+├── pyproject.toml            # Python package definition (DepthFlow)
 ├── assets/
 │   ├── screenshot.png        # Web UI screenshot
 │   └── demo.mov              # Sample output video
+├── depthflow/                # DepthFlow source (AI depth estimation)
+│   ├── scene.py
+│   ├── animation.py
+│   ├── state.py
+│   ├── estimators/           # Depth model backends (DA2, DepthPro, etc.)
+│   └── resources/            # GLSL shaders and assets
+├── examples/                 # DepthFlow CLI usage examples
 ├── WritingSpatialPhotos/     # Swift source for spatial-tool (Apple sample code)
 │   ├── Package.swift
 │   ├── WritingSpatialPhotos/
-│   │   ├── WritingSpatialPhotos.swift       # CLI entry point
+│   │   ├── WritingSpatialPhotos.swift
 │   │   ├── SingleImageSpatialConverter.swift
 │   │   ├── SpatialPhotoConverter.swift
 │   │   └── StereoToVideoConverter.swift
