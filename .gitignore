@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Output videos (don't commit generated files)
+*.heic
+# Allow demo assets
+!assets/demo.mov
+
+# Xcode / Swift build
+*.xcuserstate
+xcuserdata/
